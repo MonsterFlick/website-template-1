@@ -27,7 +27,7 @@ export function fishing(
   ) {
     if (!next) next = now + 4300;
     if (!still && now >= next) cast(0.4 + Math.random() * 0.26);
-    const size = Math.min(76, Math.max(52, h * 0.19)),
+    const size = Math.min(90, Math.max(64, h * 0.23)),
       seat = w * 0.245,
       base = h * 0.912;
     // A free jump elsewhere on the lake should never tug the line.
@@ -39,11 +39,11 @@ export function fishing(
     const breath = still ? 0 : Math.sin(now * 0.0018);
     const lean = breath * 0.45 - 3.2 * dip + 6 * recoil;
     angler.style.setProperty("--lean", lean.toFixed(2) + "deg");
-    // Handle tip at (219, 187) in the 256 × 360 sprite, skewed about 94% height.
+    // Gripping hand in public/angler.png (294x540), seated on pier at ~67% height.
     const hand =
-      seat + size * (0.253 - 0.421 * Math.tan((lean * Math.PI) / 180));
-    const grip = base - 0.5 - size * 0.481;
-    const reach = Math.min(w * 0.24, size * 2.14);
+      seat + size * (0.14 - 0.29 * Math.tan((lean * Math.PI) / 180));
+    const grip = base - size * 0.29;
+    const reach = Math.min(w * 0.24, size * 1.9);
     floatX = seat + size * 0.25 + reach;
     const floatY =
       h * 0.895 + (still ? 0 : Math.sin(now * 0.003) * 1.2 + dip * 5);
