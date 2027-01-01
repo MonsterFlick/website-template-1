@@ -35,6 +35,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
 
     const lenis = new Lenis({ ...LENIS_CONFIG, autoRaf: true });
+    (window as unknown as { __LENIS__?: Lenis }).__LENIS__ = lenis;
     return () => {
       lenis.destroy();
     };
