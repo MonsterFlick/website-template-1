@@ -34,6 +34,17 @@ export function Footer({ quote }: { quote?: string }) {
       </nav>
       <Treeline />
       {quote && <blockquote>{quote}</blockquote>}
+      <p style={{ marginTop: '2rem', fontSize: '0.75rem', opacity: 0.72, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+        <a
+          href="https://sowebuild.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'inherit', textDecoration: 'none' }}
+        >
+          <img src="/brand/sowebuild-symbol.svg" alt="SoWeBuild" width={14} height={14} />
+          <span>Crafted by sowebuild.in</span>
+        </a>
+      </p>
     </footer>
   );
 }
